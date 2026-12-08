@@ -135,3 +135,53 @@
         - 정리
             - 로컬 PC(개발 PC) : IAM Access key 사용
             - Github action    : OIDC 사용
+- workflow
+```
+    Github Actions
+        |
+        |  <- OIDC Token 발급
+        |
+    Github OIDC Provider
+        |
+        |  <- sts(AssumeRoleWithWebIdentity)
+        |
+    Github Actions CI IAM Role
+        |
+        |  <- ECR Push 권한 획득 (접근 성공)
+        |
+    WEB ECR/WAS ECR Push
+```
+
+- 인프라 구성 추가 (OIDC)
+```
+L infra
+    L github-actions-oidc.tf
+```
+
+- git 관련 id 조회
+```
+# 설치
+## 윈도우
+    winget install --id GitHub.cli
+# 로그인
+gh auth login
+----
+GitHub.com
+Login with a web browser
+HTTPS
+Authenticate Git with your GitHub credentials? (Y/n) y
+One-time code (A218-9B14) copied to clipboard
+Press Enter to open https://github.com/login/device in your browser... < 엔터
+브라우저 가동  -> A218-9B14 복사해서 입력 -> 엔터(동의) -> 이메일 인증코드 -> 이메일 복사 -> 입력
+
+# 최종조회
+gh api repos/jeonghwanyang77-glitch/devops_tf_k8s_ci --jq "{owner_id: .owner.id, repository_id: .id, created_at: .created_at}"
+```
+
+# 인프라 구성 실행
+```
+terraform -chdir=./infra init
+terraform -chdir=./infra fmt
+terraform -chdir=./infra validate
+terraform -chdir=./infra plan
+```
