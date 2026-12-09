@@ -106,3 +106,18 @@ variable "github_ci_repository_id" {
   description = "Github Repo Number IO"
   type        = string
 }
+
+variable "github_owner" {
+  description = "깃 소유주"
+  type        = string
+}
+
+variable "github_ci_repository" {
+  description = "저장소명"
+  type        = string
+}
+
+variable "github_ci_branch" {
+  description = "대상 브런치"
+  type        = string
+}

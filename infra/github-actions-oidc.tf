@@ -24,8 +24,10 @@ locals {
 
   # IAM Role에서 사용가능한 repo 주소(github)/브런치를 지정 (소유자, 저장소, 브런치)
   # 해당 정보가 일치할 때 처리되도록 설정
+  github_actions_ci_subject = "repo:${var.github_owner}@${var.github_owner_id}/${var.github_ci_repository}@${var.github_ci_repository_id}:ref:refs/heads/${var.github_ci_branch}"
 }
 
 output "github_actions_oidc_provider_arn" {
+  # "aws"
   value = local.github_actions_oidc_provider_arn
 }
