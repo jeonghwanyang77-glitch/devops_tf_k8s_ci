@@ -121,3 +121,15 @@ variable "github_ci_branch" {
   description = "대상 브런치"
   type        = string
 }
+
+variable "create_github_oidc_provider" {
+  description = "AWS 계정에서 Github OIDC Provider를 생성할지 여부, 이미 있으면 false 세팅"
+  type        = bool
+  default     = false
+}
+
+variable "enable_github_actions_ci" {
+  description = "Gihub Actions OIDC, ECR Push Role 생성 사용 여부"
+  type        = bool
+  default     = true
+}
