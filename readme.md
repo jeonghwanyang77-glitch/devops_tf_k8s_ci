@@ -220,3 +220,13 @@ project.bat deploy -> deploy-all.bat
 
 - 사용자 > 새로고침 > 업데이트 사항 확인할 수 있음
     - 무중단 업데이트 성립
+
+# OIDC 관련 공급자 반복 발급시 (트레블슈팅)
+```
+│ Error: creating IAM OIDC Provider: operation error IAM: CreateOpenIDConnectProvider, https response error StatusCode: 409, RequestID: 473a905e-5d37-48c0-86b1-d82a2b0f5e0c, EntityAlreadyExists: An OIDC provider with the URL https://token.actions.githubusercontent.com already exists. Review the existing providers and resolve the duplicate before trying again.
+│ 
+│   with aws_iam_openid_connect_provider.github_actions[0],
+│   on github-actions-oidc.tf line 42, in resource "aws_iam_openid_connect_provider" "github_actions":
+│   42: resource "aws_iam_openid_connect_provider" "github_actions" {
+
+오류 발생 => f
