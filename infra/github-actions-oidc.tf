@@ -31,3 +31,8 @@ output "github_actions_oidc_provider_arn" {
   # "aws"
   value = local.github_actions_oidc_provider_arn
 }
+
+output "github_actions_ci_subject" {
+  # "aws"
+  value = local.github_actions_ci_subject
+}
