@@ -185,3 +185,26 @@ terraform -chdir=./infra fmt
 terraform -chdir=./infra validate
 terraform -chdir=./infra plan
 ```
+
+# CI/CD 동작 FLOW
+- ci
+    - devops_tf_k8s_ci/apps의 web/was 수정/추가개발 진행
+    - devops_tf_k8s_ci에서 push/pr
+    - github action 작동
+        - ci 서버에서 일련의 잡 처리
+            - 단위테스트, 검사 일반적인 작업
+            - 이미지 생성 (태그 값 업데이트)
+            - oidc 인증 발급 -> ecr 로그인
+            - ecr에 새로 만든 이미지 push
+            - ecr에 업로드가 완료됐는지 체크
+            - devops_tf_k8s_cd 원격 저장소(github)의 특정파일(kustomization.yaml) 정보 수정(업데이트)
+            - 완료
+
+- cd
+    - ArgoCD가 특정 주기로 특정파일(kustomization.yaml) 감시(모니터링)
+    - 변화가 감지 확인
+        - ecr 이미지를 기반으로 쿠버네티스의 pod를 순차 교체함(배포)
+        - 완료
+
+- 사용자 > 새로고침 > 업데이트 사항 확인할 수 있음
+    - 무중단 업데이트 성립
