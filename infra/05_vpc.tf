@@ -72,7 +72,7 @@ resource "aws_subnet" "db" {
 # eip
 resource "aws_eip" "nat" {
   # AZ중 a동만 설정 => 반복 1회 축소 (비용 절감, 빠른 인프라 구성, 실습용)
-  for_each   = { for key, subnet in aws_subnet.public: key => subnet if key == "a" }
+  for_each   = { for key, subnet in aws_subnet.public : key => subnet if key == "a" }
   domain     = "vpc"
   depends_on = [aws_internet_gateway.public]
   tags = {
@@ -82,7 +82,7 @@ resource "aws_eip" "nat" {
 
 resource "aws_nat_gateway" "nat" {
   # AZ중 a동만 설정 => 반복 1회 축소 (비용 절감, 빠른 인프라 구성, 실습용)
-  for_each   = { for key, subnet in aws_subnet.public: key => subnet if key == "a" }
+  for_each      = { for key, subnet in aws_subnet.public : key => subnet if key == "a" }
   allocation_id = aws_eip.nat[each.key].id
   subnet_id     = each.value.id
   depends_on    = [aws_internet_gateway.public]
