@@ -7,9 +7,9 @@ SOURCE_REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 INFRA_DIR="${SOURCE_REPO_ROOT}/infra"
 DEFAULT_GITOPS_REPO_DIR="$(cd "${SOURCE_REPO_ROOT}/.." && pwd)/tf-k8s-cd"
 GITOPS_REPO_DIR="${GITOPS_REPO_DIR:-${DEFAULT_GITOPS_REPO_DIR}}"
-GITOPS_MANIFEST_TEMPLATE="${GITOPS_MANIFEST_TEMPLATE:-${GITOPS_REPO_DIR}/apps/de-ai-25/legacy/app.yaml.tpl}"
+GITOPS_MANIFEST_TEMPLATE="${GITOPS_MANIFEST_TEMPLATE:-${GITOPS_REPO_DIR}/apps/ai-cp2-08/legacy/app.yaml.tpl}"
 RENDERER="${SOURCE_REPO_ROOT}/tools/render_manifest.py"
-APP_NAMESPACE="${APP_NAMESPACE:-de-ai-25}"
+APP_NAMESPACE="${APP_NAMESPACE:-ai-cp2-08}"
 IMAGE_TAG="${IMAGE_TAG:-k8s-auto}"
 
 required_commands=(terraform aws kubectl python3)
